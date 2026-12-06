@@ -41,7 +41,7 @@ export default function Contact() {
             Get in <span className="gradient-text-blue">Touch</span>
           </h2>
           <p className="mt-4 text-gray-300 text-base sm:text-lg leading-relaxed">
-            Available for **Full-Time Senior Roles** (iOS Team Lead, Apple Platforms Architect) and **Freelance / Contract Consulting** (iOS Network Extensions, Enterprise MDM, C++ Universal Binaries, Core ML AI Integrations).
+            Available for **Full-Time Senior Roles** (iOS Team Lead, Apple Platforms Architect) and **Freelance / Contract Consulting** (Objective-C / UIKit to SwiftUI Migrations, iOS Network Extensions, Enterprise MDM, C++ Universal Binaries, Core ML AI Integrations).
           </p>
         </div>
 

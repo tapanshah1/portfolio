@@ -9,7 +9,9 @@ import {
   Zap, 
   KeyRound, 
   ArrowRight,
-  CheckCircle2
+  CheckCircle2,
+  RefreshCw,
+  Wifi
 } from "lucide-react";
 import { PERSONAL_INFO } from "@/data/portfolioData";
 
@@ -32,6 +34,15 @@ export default function Architecture() {
       iconColor: "text-cyan-400",
       description: "Low-overhead SOCKS5 proxy engine built in Go (Golang) linked with iOS NEPacketTunnelProvider via Go-Mobile cross-compiled C-Go wrappers, routing IP traffic with DNS over HTTPS (DoH) filtering.",
       flow: ["TUN Interface", "Swift PacketTunnel", "Go-Mobile SOCKS5 Proxy", "DoH DNS Resolver", "Remote Endpoint"]
+    },
+    {
+      id: "tunnelfilter-arch",
+      title: "Serverless Rust Packet Tunnel & Deep Inspection",
+      badge: "NEPacketTunnelProvider + Rust ipstack + C FFI",
+      icon: Wifi,
+      iconColor: "text-sky-400",
+      description: "Zero-server local VPN forwarding TCP, UDP/QUIC, and ICMP through a Rust userspace TCP/IP stack (TunnelFilter.xcframework) within iOS's 50 MB extension cap, supporting DoH/DoT, QUIC SNI decryption, and TLS MITM with cert-pinning bypass.",
+      flow: ["packetFlow (Swift)", "C ABI FFI", "Rust ipstack", "DNS / SNI / QUIC", "TLS MITM (Optional)", "Direct Sockets"]
     },
     {
       id: "macos-arch",
@@ -68,6 +79,15 @@ export default function Architecture() {
       iconColor: "text-pink-400",
       description: "Author of SwiftOSLogger & BarcodeScanner open-source packages. Engineered with Swift 6 strict concurrency, multi-destination background rotating loggers, and pure SwiftUI AVFoundation camera pipelines.",
       flow: ["Swift 6 Concurrency", "os_log Logger", "Thread-Safe Rotating Queue", "AVFoundation Pipeline", "SPM / XCFramework"]
+    },
+    {
+      id: "migration-arch",
+      title: "Objective-C & UIKit to Swift 6 / SwiftUI Migration",
+      badge: "Incremental Modernization + Hybrid Interop",
+      icon: RefreshCw,
+      iconColor: "text-indigo-400",
+      description: "Zero-downtime modernization strategy refactoring legacy Objective-C, Storyboards, XIBs, and MVC view controllers into Swift 6, declarative SwiftUI, and @Observable MVVM using bridging headers, UIHostingController, and UIViewRepresentable.",
+      flow: ["Obj-C / UIKit MVC", "Bridging & @objc Interop", "UIHostingController", "MVVM / @Observable + async/await", "Pure SwiftUI"]
     }
   ];
 
@@ -169,17 +189,21 @@ export default function Architecture() {
                 Need System Architecture Expertise for Your Product?
               </h3>
               <p className="mt-2 text-sm sm:text-base text-gray-300 leading-relaxed">
-                Whether you are hiring for an **iOS Team Lead / Senior Systems Architect** position or seeking a **Freelance Technical Consultant** to architect enterprise MDM, VPN extensions, or Core ML computer vision solutions, I deliver production-ready systems.
+                Whether you are hiring for an **iOS Team Lead / Senior Systems Architect** position or seeking a **Freelance Technical Consultant** to modernize legacy Objective-C / UIKit apps to SwiftUI or architect enterprise MDM, VPN extensions, and Core ML solutions, I deliver production-ready systems.
               </p>
 
               <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-gray-200">
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 size={14} className="text-emerald-400 shrink-0" />
+                  <span>Objective-C / UIKit to SwiftUI Migration</span>
+                </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 size={14} className="text-emerald-400 shrink-0" />
                   <span>iOS MDM & MicroMDM Server Setup</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 size={14} className="text-emerald-400 shrink-0" />
-                  <span>iOS VPN & Network Extensions (Go SOCKS5)</span>
+                  <span>iOS VPN & Network Extensions (Rust / Go)</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 size={14} className="text-emerald-400 shrink-0" />
@@ -188,6 +212,10 @@ export default function Architecture() {
                 <div className="flex items-center gap-2">
                   <CheckCircle2 size={14} className="text-emerald-400 shrink-0" />
                   <span>macOS C++ Universal Binary Development</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 size={14} className="text-emerald-400 shrink-0" />
+                  <span>Swift 6 Concurrency & SPM Packages</span>
                 </div>
               </div>
             </div>

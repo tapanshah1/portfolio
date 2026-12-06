@@ -12,7 +12,8 @@ import {
   ExternalLink, 
   ArrowUpRight,
   Sparkles,
-  Smartphone
+  Smartphone,
+  RefreshCw
 } from "lucide-react";
 import { GithubIcon } from "@/components/SocialIcons";
 import { PROJECTS, Project } from "@/data/portfolioData";
@@ -24,7 +25,8 @@ const ICON_MAP: Record<string, any> = {
   CreditCard,
   Wifi,
   Activity,
-  Terminal
+  Terminal,
+  RefreshCw
 };
 
 export default function Projects() {
@@ -49,13 +51,13 @@ export default function Projects() {
         <div className="text-center max-w-3xl mx-auto mb-12">
           <div className="glass-pill px-4 py-1.5 rounded-full inline-flex items-center gap-2 border border-blue-500/30 text-blue-300 text-xs font-semibold uppercase tracking-wider mb-4">
             <Sparkles size={14} />
-            Featured iOS Apps & MDM Solutions
+            Featured Systems, Apps & Engines
           </div>
           <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
-            Selected <span className="gradient-text-blue">iOS Engineering Portfolio</span>
+            Selected <span className="gradient-text-blue">Engineering Portfolio</span>
           </h2>
           <p className="mt-4 text-gray-400 text-base sm:text-lg">
-            Published iOS applications, enterprise iOS MDM profile configurations, Network Extension VPN filters, and clean architectures.
+            Published iOS & macOS applications, Rust & Go packet-tunnel VPN engines, enterprise MDM infrastructure, legacy SwiftUI migrations, and open-source frameworks.
           </p>
         </div>
 

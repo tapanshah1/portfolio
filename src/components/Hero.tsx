@@ -32,7 +32,7 @@ export default function Hero() {
         >
           <div className="glass-pill px-3.5 py-1.5 rounded-full flex items-center gap-2 border border-blue-500/30 text-blue-300 text-[11px] sm:text-xs font-semibold uppercase tracking-wider shadow-lg shadow-blue-500/10">
             <span className="w-2 h-2 rounded-full bg-blue-400 animate-pulse" />
-            iOS Team Lead & iOS MDM Specialist
+            iOS Team Lead & Systems Architect
           </div>
         </motion.div>
 
@@ -45,7 +45,7 @@ export default function Hero() {
         >
           <h1 className="text-3xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-tight sm:leading-tight">
             Crafting High-Performance <br className="hidden sm:inline" />
-            <span className="gradient-text-blue block sm:inline mt-1 sm:mt-0">iOS Apps & MDM Solutions</span>
+            <span className="gradient-text-blue block sm:inline mt-1 sm:mt-0">Apple Platforms, Systems & Network Engines</span>
           </h1>
 
           <p className="mt-6 text-sm sm:text-lg lg:text-xl text-gray-200 font-normal leading-relaxed max-w-3xl mx-auto">
@@ -139,11 +139,15 @@ export default function Hero() {
           </span>
           <span className="glass-pill px-3 py-1.5 rounded-xl flex items-center gap-1.5">
             <ShieldCheck size={14} className="text-cyan-400" />
-            iOS MDM & Network Extensions (VPN)
+            iOS MDM, Rust & Go VPN Extensions
           </span>
           <span className="glass-pill px-3 py-1.5 rounded-xl flex items-center gap-1.5">
             <Layers size={14} className="text-purple-400" />
             MVVM & Clean Architecture
+          </span>
+          <span className="glass-pill px-3 py-1.5 rounded-xl flex items-center gap-1.5">
+            <Layers size={14} className="text-indigo-400" />
+            Obj-C / UIKit ➔ SwiftUI Migration
           </span>
           <span className="glass-pill px-3 py-1.5 rounded-xl flex items-center gap-1.5">
             <Terminal size={14} className="text-emerald-400" />

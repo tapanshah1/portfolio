@@ -51,8 +51,8 @@ export interface SkillCategory {
 export const PERSONAL_INFO = {
   name: "Tapan Shah",
   role: "iOS Team Lead | Senior Software Engineer (iOS & Systems)",
-  tagline: "10+ Years Experience in Swift, SwiftUI, Objective-C, Go, MicroMDM & iOS Systems",
-  bio: "Senior iOS Team Lead and Apple Platform Specialist with over 10 years of experience building high-performance iOS applications, macOS child monitoring engines, and network system engines. Specializing in Swift 6, SwiftUI, Objective-C, Core ML on-device model loading, ReplayKit Screen Broadcast Extensions, Go (Golang / Go-Mobile SOCKS5 Proxy), MicroMDM Server (https://github.com/micromdm/micromdm), CommonCrypto AES-128 Cryptography, iOS Supervised MDM (cfgutil), Network Extensions (Packet Tunnel, DoH DNS), Apple Screen Time API, and Author of open-source Swift packages (SwiftOSLogger & BarcodeScanner).",
+  tagline: "10+ Years Experience in Swift, SwiftUI, Objective-C, Rust, Go, MicroMDM & iOS Systems",
+  bio: "Senior iOS Team Lead and Apple Platform Specialist with over 10 years of experience building high-performance iOS applications, macOS child monitoring engines, and network system engines. Specializing in Swift 6, SwiftUI, Objective-C, legacy Objective-C & UIKit to SwiftUI incremental migrations, Rust userspace TCP/IP packet-tunnel engines (TunnelFilter), Core ML on-device model loading, ReplayKit Screen Broadcast Extensions, Go (Golang / Go-Mobile SOCKS5 Proxy), MicroMDM Server (https://github.com/micromdm/micromdm), CommonCrypto AES-128 Cryptography, iOS Supervised MDM (cfgutil), Network Extensions (Packet Tunnel, DoH DNS), Apple Screen Time API, and Author of open-source Swift packages (SwiftOSLogger & BarcodeScanner).",
   location: "Ahmedabad, Gujarat, India",
   phone: "+91 84606 77879",
   email: "tapanshah1992@gmail.com",
@@ -140,6 +140,33 @@ export const EDUCATION: EducationItem[] = [
 ];
 
 export const PROJECTS: Project[] = [
+  {
+    id: "tunnelfilter-rust-vpn",
+    title: "TunnelFilter — Serverless Packet Tunnel Engine",
+    subtitle: "Rust Userspace TCP/IP Stack • NEPacketTunnelProvider, QUIC SNI & TLS MITM",
+    category: "mdm",
+    categoryLabel: "iOS VPN & Rust Packet Stack",
+    description: "Serverless local VPN engine where iOS NEPacketTunnelProvider (and Android VpnService) feeds raw IP packets into a Rust userspace TCP/IP stack (ipstack) over a C ABI to forward TCP, UDP/QUIC, and ICMP traffic directly to the internet with domain, SNI, and URL filtering.",
+    fullDescription: "TunnelFilter eliminates external VPN servers by routing raw IP packets from iOS NEPacketTunnelProvider (or Android VpnService) across a C ABI (TunnelFilter.xcframework) into forwarder-core, a cross-platform Rust userspace TCP/IP stack built on ipstack and Tokio. It intercepts DNS (plain, DoT :853, DoH RFC 8484), inspects TLS SNI, HTTP Host headers, and decrypted QUIC v1/v2 Initial packets, blocks DoH/iCloud Private Relay bypasses, rewrites SafeSearch responses, tracks per-domain byte activity, and optionally terminates TLS (HTTP/1.1 & HTTP/2 with ALPN negotiation, gzip/deflate body scanning, block page at 198.18.0.2, and automatic certificate-pinning bypass learning) within iOS's ~50 MB Network Extension memory limit.",
+    highlights: [
+      "Built forwarder-core in Rust (ipstack + Tokio) compiled to TunnelFilter.xcframework for iOS and JNI shared libraries for Android VpnService over a unified C ABI",
+      "Engineered multi-layer traffic filtering: DNS interception (DoH/DoT/plain), TLS ClientHello SNI, HTTP Host, QUIC v1/v2 Initial packet SNI decryption, SafeSearch, and DoH/Private Relay bypass blocking",
+      "Implemented optional TLS MITM proxy (HTTP/1.1 & HTTP/2 ALPN negotiation, gzip/deflate body scanning, custom block page at 198.18.0.2, and persisted certificate-pinning bypass store)",
+      "Hardened for iOS's ~50 MB Network Extension limit (MAX_TCP_FLOWS = 1024, MAX_UDP_FLOWS = 512, patched ipstack backpressure & RFC 5961 RST handling; ~1.5–2 Gbit/s Mac download benchmark)"
+    ],
+    techStack: ["Rust", "Swift", "NEPacketTunnelProvider", "XCFramework (C FFI)", "Userspace TCP/IP (ipstack)", "QUIC / HTTP3", "TLS MITM & ALPN", "DoH / DoT DNS", "Android VpnService"],
+    iconName: "Wifi",
+    githubUrl: "https://github.com/tapanshah1/tunnelfilter",
+    isFeatured: true,
+    metrics: "~1.5–2 Gbit/s • <50 MB iOS Extension Budget",
+    architectureDiagram: [
+      "NEPacketTunnelProvider (Swift): Reads raw IP packets from packetFlow & manages Wi-Fi ↔ Cellular restarts",
+      "Swift ➔ Rust C ABI (TunnelFilter.xcframework): Zero-overhead FFI bridging via fwd_input & autoreleasepool callbacks",
+      "Rust forwarder-core (ipstack): Userspace TCP/IP reassembly, bounded flow caps (1024 TCP / 512 UDP), ICMP gateway ping",
+      "Filtering Layer: DNS (DoH/DoT), TLS SNI, QUIC Initial SNI decryption, SafeSearch & DoH/Private Relay bypass blocking",
+      "Optional TLS MITM & Direct Sockets: HTTP/1.1 & HTTP/2 inspection with pinning bypass ➔ std::net TcpStream/UdpSocket"
+    ]
+  },
   {
     id: "ios-supervised-mdm",
     title: "iOS Supervised Device & MicroMDM Suite",
@@ -293,6 +320,31 @@ export const PROJECTS: Project[] = [
     ]
   },
   {
+    id: "legacy-objc-swiftui-migration",
+    title: "Objective-C & UIKit to SwiftUI Modernization",
+    subtitle: "Incremental Legacy Migration • Swift 6, MVVM & Interoperability",
+    category: "architecture",
+    categoryLabel: "iOS Migration & Architecture",
+    description: "End-to-end modernization of legacy Objective-C and UIKit (Storyboards, XIBs, programmatic UI) codebases into modular Swift 5/6 and declarative SwiftUI architectures without halting active product releases.",
+    fullDescription: "A structured, zero-downtime migration blueprint for transforming aging Objective-C and UIKit iOS applications into maintainable Swift 5/6 and SwiftUI codebases. By combining Objective-C/Swift bridging headers with UIHostingController and UIViewRepresentable adapters, legacy MVC view controllers, Storyboards, and XIBs are incrementally refactored into testable MVVM / @Observable modules powered by Swift Concurrency (async/await) and strict concurrency safety.",
+    highlights: [
+      "Incremental Objective-C to Swift 5/6 migration using bridging headers, @objc exposure, and modular SPM packages without rewriting from scratch",
+      "UIKit (Storyboards, XIBs, UITableView/UICollectionView, programmatic layouts) refactored into reusable declarative SwiftUI views",
+      "Legacy MVC and completion-handler networking modernized to MVVM / @Observable state management and Swift Concurrency (async/await, actors)",
+      "Seamless hybrid interoperability via UIHostingController (embedding SwiftUI in UIKit navigation) and UIViewRepresentable / UIViewControllerRepresentable wrappers"
+    ],
+    techStack: ["Swift 5/6", "SwiftUI", "Objective-C", "UIKit", "MVVM / @Observable", "Swift Concurrency", "UIHostingController", "Bridging Headers"],
+    iconName: "RefreshCw",
+    isFeatured: true,
+    metrics: "Zero-Downtime Incremental Migration",
+    architectureDiagram: [
+      "Legacy Objective-C & UIKit Core: Existing MVC controllers, Storyboards/XIBs, and Obj-C business logic",
+      "Interoperability Bridge: Bridging headers, @objc interop, UIHostingController & UIViewRepresentable adapters",
+      "Swift 6 & Concurrency Layer: async/await services, actors, and thread-safe @Observable ViewModels",
+      "Declarative SwiftUI UI: Modular, accessible SwiftUI screens replacing legacy Storyboards and XIBs"
+    ]
+  },
+  {
     id: "swift-os-logger",
     title: "SwiftOSLogger Package",
     subtitle: "Unified Apple os_log Logging Framework • Open Source",
@@ -404,8 +456,10 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     skills: [
       { name: "Swift (5.9 / 6)", level: "Expert", icon: "Code2", description: "Author of SwiftOSLogger & BarcodeScanner SPM packages, Swift 6 concurrency, XCFrameworks" },
       { name: "Core ML & Vision Framework", level: "Expert", icon: "Cpu", description: "On-device Core ML model loading (.mlmodelc), Vision image classification, real-time NSFW scanning" },
+      { name: "Rust & C ABI / XCFramework FFI", level: "Expert", icon: "Cpu", description: "TunnelFilter forwarder-core userspace TCP/IP stack (ipstack, Tokio), C FFI to Swift NEPacketTunnelProvider & Android NDK JNI" },
       { name: "Go (Golang) & Go-Mobile", level: "Expert", icon: "Terminal", description: "Go-Mobile framework binding, goproxy SOCKS5 forwarder, MicroMDM server (https://github.com/micromdm/micromdm)" },
-      { name: "Objective-C & C / C++", level: "Expert", icon: "FileCode", description: "Legacy refactoring, CMake Universal Binaries (x86_64/arm64), C++ native modules" },
+      { name: "Objective-C & C / C++", level: "Expert", icon: "FileCode", description: "Legacy Obj-C to Swift/SwiftUI refactoring, bridging headers, CMake Universal Binaries (x86_64/arm64), C++ native modules" },
+      { name: "Obj-C / UIKit ➔ SwiftUI Migration", level: "Expert", icon: "Share2", description: "Incremental Storyboard/XIB/UIKit refactoring to SwiftUI, UIHostingController, UIViewRepresentable, MVC to MVVM/@Observable & async/await" },
       { name: "C# & .NET Framework 4.5", level: "Proficient", icon: "Terminal", description: "Windows desktop application development basics, C# utilities, Win32 integrations" },
       { name: "Java / JavaFX & Gradle", level: "Advanced", icon: "Terminal", description: "Apple payment receipt validator, iOS supervision tools, Gradle scripts" }
     ]
@@ -415,7 +469,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     description: "Apple system APIs, security, WebRTC, and networking frameworks",
     skills: [
       { name: "MicroMDM Server & Supervised iOS", level: "Expert", icon: "Cpu", description: "MicroMDM server (https://github.com/micromdm/micromdm), Apple cfgutil CLI automation, APNS payloads, SCEP enrollment" },
-      { name: "iOS Network Extensions & Go Proxy", level: "Expert", icon: "ShieldCheck", description: "Packet Tunnel Provider, SOCKS5 packet forwarder, lwIP, DNS over HTTPS (DoH), Content Filter Extension" },
+      { name: "iOS Network Extensions (Rust & Go)", level: "Expert", icon: "ShieldCheck", description: "NEPacketTunnelProvider, Rust userspace TCP/IP (ipstack), QUIC/SNI/TLS MITM filtering, Go-Mobile SOCKS5, lwIP, DoH/DoT DNS" },
       { name: "ReplayKit & Screen Broadcast Extensions", level: "Expert", icon: "Zap", description: "RPBroadcastSampleHandler, KidsNannyBroadcast target for real-time live screen screening" },
       { name: "macOS C++ Universal Binary Engines", level: "Expert", icon: "Cpu", description: "WebRTC real-time streaming, RtAudio capture, gloox XMPP, SQLiteCpp, CMake" },
       { name: "AVFoundation & Vision Framework", level: "Expert", icon: "Smartphone", description: "BarcodeScanner camera pipeline, 19 symbologies, Apple Intelligence Foundation Models" },
