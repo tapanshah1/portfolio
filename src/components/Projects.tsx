@@ -35,11 +35,12 @@ const ICON_MAP: Record<string, LucideIcon> = {
 };
 
 export default function Projects() {
-  const [activeTab, setActiveTab] = useState<string>("all");
+  const [activeTab, setActiveTab] = useState<string>("featured");
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
   const filterTabs = [
-    { id: "all", label: "All Works" },
+    { id: "featured", label: "Featured (6)" },
+    { id: "all", label: `All Works (${PROJECTS.length})` },
     { id: "ios", label: "iOS Apps" },
     { id: "macos", label: "macOS & C++" },
     { id: "mdm", label: "MDM & VPN Engines" },
@@ -47,9 +48,12 @@ export default function Projects() {
     { id: "open-source", label: "Open Source" }
   ];
 
-  const filteredProjects = activeTab === "all"
-    ? PROJECTS
-    : PROJECTS.filter((p) => p.category === activeTab);
+  const filteredProjects =
+    activeTab === "featured"
+      ? PROJECTS.filter((p) => p.isFeatured)
+      : activeTab === "all"
+      ? PROJECTS
+      : PROJECTS.filter((p) => p.category === activeTab);
 
   return (
     <section id="projects" className="py-24 relative z-10">

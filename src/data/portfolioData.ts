@@ -52,7 +52,7 @@ export const PERSONAL_INFO = {
   name: "Tapan Shah",
   role: "iOS Team Lead | Senior Software Engineer (iOS & Systems)",
   tagline: "10+ Years Experience in Swift, SwiftUI, Objective-C, Rust, Go, MicroMDM & iOS Systems",
-  bio: "Senior iOS Team Lead and Apple Platform Specialist with over 10 years of experience building high-performance iOS applications, macOS child monitoring engines, and network system engines. Specializing in Swift 6, SwiftUI, Objective-C, legacy Objective-C & UIKit to SwiftUI incremental migrations, Rust userspace TCP/IP packet-tunnel engines (TunnelFilter), Core ML on-device model loading, ReplayKit Screen Broadcast Extensions, Go (Golang / Go-Mobile SOCKS5 Proxy), MicroMDM Server, CommonCrypto AES-128 Cryptography, iOS Supervised MDM (cfgutil), Network Extensions (Packet Tunnel, DoH DNS), Apple Screen Time API, and Author of open-source Swift packages (SwiftOSLogger & BarcodeScanner).",
+  bio: "iOS Team Lead & Apple Platforms Architect with 10+ years of experience shipping App Store products, Rust & Go packet-tunnel VPN engines, MicroMDM infrastructure, macOS C++ Universal Binaries, Core ML pipelines, and Objective-C/UIKit to SwiftUI migrations.",
   location: "Ahmedabad, Gujarat, India",
   phone: "+91 84606 77879",
   email: "tapanshah1992@gmail.com",
@@ -77,14 +77,11 @@ export const EXPERIENCES: ExperienceItem[] = [
     location: "Gujarat, India",
     summary: "Leading the native mobile & system engineering team, setting technical direction, guiding team productivity, and delivering flagship iOS Parental Control, MicroMDM Server integrations, macOS C++ Universal Binary child monitoring engines, Go SOCKS5 Proxy engines, Supervised MDM, and Screen Time applications on the App Store.",
     bulletPoints: [
-      "Spearheaded KidsNanny Parental Control (App Store ID: 6446271738) and Browsely NSFW Blocker (App Store ID: 6761761765) integrating Network Extensions, Go-Mobile SOCKS5 Proxy, and Screen Time API.",
-      "Engineered CommonCrypto (CCCrypt / AES-128) string & file encryption modules with PKCS7 padding for secure payload transfer and cross-platform Java/Swift crypto interop.",
-      "Architected enterprise iOS MDM infrastructure utilizing MicroMDM Server (https://github.com/micromdm/micromdm) for APNS profile payload delivery, SCEP certificate issuing, and OTA device enrollment.",
-      "Engineered on-device Core ML model loading and Vision framework image classification pipelines for real-time NSFW content detection and image blurring.",
-      "Built iOS ReplayKit Screen Broadcast Extension (RPBroadcastSampleHandler) for real-time live screen screening and monitoring.",
-      "Architected macOS C++ Universal Binary child monitoring engine (x86_64 + arm64) supporting real-time WebRTC audio/video streaming, RtAudio capture, and gloox XMPP messaging.",
-      "Engineered Go-Mobile (goproxy) SOCKS5 packet forwarder in Go (Golang), seamlessly reading IP packets from iOS NEPacketTunnelProvider, routing through Go proxy, and writing response packets back to the tunnel.",
-      "Mentored engineering team members in Swift 6, Go, SwiftUI, Objective-C, Core ML, and iOS Network Extensions, reducing crash rates and optimizing performance."
+      "Spearheaded KidsNanny Parental Control (App Store ID: 6446271738) and Browsely NSFW Blocker (App Store ID: 6761761765) integrating Network Extensions, Go-Mobile SOCKS5 Proxy, ReplayKit Broadcast Extensions, and Screen Time API.",
+      "Architected enterprise iOS MDM infrastructure using MicroMDM Server and Apple cfgutil CLI for APNS profile delivery, SCEP certificates, and OTA supervised device enrollment.",
+      "Engineered on-device Core ML and Vision image classification pipelines for real-time NSFW detection and WKWebView image blurring, alongside CommonCrypto AES-128 encryption modules.",
+      "Architected macOS C++ Universal Binary child monitoring engine (x86_64 + arm64) with WebRTC streaming, RtAudio capture, and gloox XMPP messaging.",
+      "Led and mentored engineering teams across Swift 6, SwiftUI, Objective-C modernization, Go, and Network Extensions, reducing crash rates and accelerating releases."
     ],
     technologies: ["Swift 5/6", "CommonCrypto AES-128", "MicroMDM", "Go (Golang)", "Go-Mobile", "SwiftUI", "Objective-C", "C++", "WebRTC", "iOS MDM", "Network Extension", "App Store Connect"],
     isCurrent: true
@@ -112,11 +109,10 @@ export const EXPERIENCES: ExperienceItem[] = [
     location: "Gujarat, India",
     summary: "Core iOS developer designing adaptive UI layouts, integrating Web Services, and shipping published apps on the App Store.",
     bulletPoints: [
-      "Engineered Private Message Box iOS app (App Store ID: 907028613) using XMPPFramework (https://github.com/robbiehanson/XMPPFramework) for real-time messaging, Objective-C, Swift, custom table view cells, and encrypted SQLite storage.",
-      "Streamlined iOS app development processes by implementing efficient coding practices and cross-team collaboration.",
-      "Coordinated with QA teams to rigorously test applications before deployment, minimizing post-launch issues.",
-      "Designed adaptive UI layouts catering to various screen sizes for consistent user experience across iPhone and iPad.",
-      "Maintained a portfolio of 3+ successfully published applications available on the official Apple App Store."
+      "Engineered Private Message Box iOS app (App Store ID: 907028613) using XMPPFramework for real-time messaging, Objective-C, Swift, custom table view cells, and encrypted SQLite storage.",
+      "Designed adaptive UIKit layouts across iPhone and iPad screen sizes and integrated RESTful Web Services.",
+      "Coordinated with QA teams on rigorous pre-release testing and App Store Connect submissions, minimizing post-launch issues.",
+      "Shipped and maintained 3+ published applications on the official Apple App Store."
     ],
     technologies: ["XMPPFramework", "XMPP Protocol", "Objective-C", "Swift", "UIKit", "Core Graphics", "Core Animation", "SQLite", "Firebase", "App Store Submission"]
   }
@@ -173,10 +169,10 @@ export const PROJECTS: Project[] = [
     subtitle: "MicroMDM Server Integration & Apple cfgutil Supervision",
     category: "mdm",
     categoryLabel: "iOS MDM & Supervision",
-    description: "Automated iOS device supervision and enterprise MDM server infrastructure built with MicroMDM (https://github.com/micromdm/micromdm), Apple Configurator CLI (`cfgutil`), and Java/Gradle backend.",
+    description: "Automated iOS device supervision and enterprise MDM server infrastructure built with MicroMDM, Apple Configurator CLI (`cfgutil`), and Java/Gradle backend.",
     fullDescription: "Designed for enterprise iOS management, this suite integrates MicroMDM Server (open-source Go-based Apple MDM) for OTA device enrollment, APNS push notifications, SCEP identity certificates, and payload profile distribution, paired with Apple Configurator CLI (`cfgutil`) for supervised device onboarding.",
     highlights: [
-      "Deployed and configured MicroMDM Server (https://github.com/micromdm/micromdm) for APNS push notification profile commands",
+      "Deployed and configured MicroMDM Server for APNS push notification profile commands",
       "Automated supervised mode enrollment using Apple Configurator CLI (`cfgutil`) scripts",
       "Built Java/Gradle management server orchestrating device provisioning, usbmuxd communication, and restriction profiles",
       "Configured SCEP certificate issuing, signed profile payloads, and zero-touch enterprise onboarding"
@@ -286,7 +282,7 @@ export const PROJECTS: Project[] = [
     ],
     techStack: ["Electron", "Node.js", "C++ Native Modules", "SQLCipher", "ONNX AI Vision", "DNS Proxy", "macOS launchd"],
     iconName: "Terminal",
-    isFeatured: true,
+    isFeatured: false,
     metrics: "Cross-Platform macOS & Windows Agent",
     architectureDiagram: [
       "Electron Core Shell: Node.js main process orchestrating sub-daemons",
@@ -310,7 +306,7 @@ export const PROJECTS: Project[] = [
     ],
     techStack: ["Go (Golang)", "Go-Mobile", "SOCKS5 Proxy", "iOS NEPacketTunnelProvider", "Swift", "TCP/UDP Sockets"],
     iconName: "Terminal",
-    isFeatured: true,
+    isFeatured: false,
     metrics: "High-Throughput Go SOCKS5 Forwarder",
     architectureDiagram: [
       "Swift NEPacketTunnelProvider: Intercepts raw IPv4/IPv6 packet buffers from iOS kernel",
@@ -361,7 +357,7 @@ export const PROJECTS: Project[] = [
     techStack: ["Swift 5.9 / 6", "os_log / Logger", "SPM", "XCFramework", "JSON Lines", "Concurrency", "Apple Platforms"],
     iconName: "FileCode",
     githubUrl: "https://github.com/tapanshah1/SwiftOSLogger.git",
-    isFeatured: true,
+    isFeatured: false,
     metrics: "Swift 6 Ready SPM & XCFramework",
     architectureDiagram: [
       "Unified Logger API: Structured log entries with 7 severity levels & privacy masking",
@@ -402,10 +398,10 @@ export const PROJECTS: Project[] = [
     subtitle: "App Store Published • XMPP Protocol, Encrypted Vault & Real-Time Messaging",
     category: "ios",
     categoryLabel: "iOS Application & XMPP",
-    description: "Published iOS privacy app featuring real-time XMPP messaging using XMPPFramework (https://github.com/robbiehanson/XMPPFramework), contact vault, custom XIB/cell renderers, and SQLite encryption.",
-    fullDescription: "Private Message Box (App Store ID: 907028613) is an Objective-C and Swift hybrid iOS application powered by XMPPFramework (https://github.com/robbiehanson/XMPPFramework) for real-time chat signaling, message stanzas, presence updates, and socket management. It manages encrypted local messages (`privatemsg.sqlite`), custom media message bubbles, secret contact management, and StoreKit In-App Purchases.",
+    description: "Published iOS privacy app featuring real-time XMPP messaging using XMPPFramework, contact vault, custom XIB/cell renderers, and SQLite encryption.",
+    fullDescription: "Private Message Box (App Store ID: 907028613) is an Objective-C and Swift hybrid iOS application powered by XMPPFramework for real-time chat signaling, message stanzas, presence updates, and socket management. It manages encrypted local messages (`privatemsg.sqlite`), custom media message bubbles, secret contact management, and StoreKit In-App Purchases.",
     highlights: [
-      "Integrated XMPPFramework (https://github.com/robbiehanson/XMPPFramework) for real-time chat, stanza parsing, roster management, and auto-reconnection",
+      "Integrated XMPPFramework for real-time chat, stanza parsing, roster management, and auto-reconnection",
       "Objective-C & Swift hybrid codebase managing local encrypted SQLite database (privatemsg.sqlite)",
       "Custom audio, image, and memoji cell renderers with In-App Purchase subscription management",
       "Integrated Reachability, AFNetworking, Core Animation, and App Store Connect release workflows"
@@ -454,50 +450,42 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     category: "Programming Languages & Open Source",
     description: "Core programming languages, compilers, and open-source packages",
     skills: [
-      { name: "Swift (5.9 / 6)", level: "Expert", icon: "Code2", description: "Author of SwiftOSLogger & BarcodeScanner SPM packages, Swift 6 concurrency, XCFrameworks" },
-      { name: "Core ML & Vision Framework", level: "Expert", icon: "Cpu", description: "On-device Core ML model loading (.mlmodelc), Vision image classification, real-time NSFW scanning" },
-      { name: "Rust & C ABI / XCFramework FFI", level: "Expert", icon: "Cpu", description: "TunnelFilter forwarder-core userspace TCP/IP stack (ipstack, Tokio), C FFI to Swift NEPacketTunnelProvider & Android NDK JNI" },
-      { name: "Go (Golang) & Go-Mobile", level: "Expert", icon: "Terminal", description: "Go-Mobile framework binding, goproxy SOCKS5 forwarder, MicroMDM server (https://github.com/micromdm/micromdm)" },
-      { name: "Objective-C & C / C++", level: "Expert", icon: "FileCode", description: "Legacy Obj-C to Swift/SwiftUI refactoring, bridging headers, CMake Universal Binaries (x86_64/arm64), C++ native modules" },
-      { name: "Obj-C / UIKit ➔ SwiftUI Migration", level: "Expert", icon: "Share2", description: "Incremental Storyboard/XIB/UIKit refactoring to SwiftUI, UIHostingController, UIViewRepresentable, MVC to MVVM/@Observable & async/await" },
-      { name: "C# & .NET Framework 4.5", level: "Proficient", icon: "Terminal", description: "Windows desktop application development basics, C# utilities, Win32 integrations" },
-      { name: "Java / JavaFX & Gradle", level: "Advanced", icon: "Terminal", description: "Apple payment receipt validator, iOS supervision tools, Gradle scripts" }
+      { name: "Swift (5.9 / 6) & SwiftUI", level: "Expert", icon: "Code2", description: "Swift 6 strict concurrency, SwiftOSLogger & BarcodeScanner SPM packages, XCFrameworks" },
+      { name: "Rust & C ABI / XCFramework FFI", level: "Expert", icon: "Cpu", description: "TunnelFilter forwarder-core userspace TCP/IP stack (ipstack, Tokio), C FFI to Swift & Android JNI" },
+      { name: "Objective-C & UIKit ➔ SwiftUI Migration", level: "Expert", icon: "Share2", description: "Bridging headers, incremental Storyboard/XIB refactoring, UIHostingController & @Observable MVVM" },
+      { name: "Go (Golang) & Go-Mobile", level: "Expert", icon: "Terminal", description: "Go-Mobile framework binding, goproxy SOCKS5 forwarder, MicroMDM server" },
+      { name: "C / C++ & Java / Gradle", level: "Advanced", icon: "FileCode", description: "CMake Universal Binaries (x86_64/arm64), native Node/Electron modules, Apple receipt validator" }
     ]
   },
   {
     category: "Native iOS & Network Architecture",
     description: "Apple system APIs, security, WebRTC, and networking frameworks",
     skills: [
-      { name: "MicroMDM Server & Supervised iOS", level: "Expert", icon: "Cpu", description: "MicroMDM server (https://github.com/micromdm/micromdm), Apple cfgutil CLI automation, APNS payloads, SCEP enrollment" },
-      { name: "iOS Network Extensions (Rust & Go)", level: "Expert", icon: "ShieldCheck", description: "NEPacketTunnelProvider, Rust userspace TCP/IP (ipstack), QUIC/SNI/TLS MITM filtering, Go-Mobile SOCKS5, lwIP, DoH/DoT DNS" },
-      { name: "ReplayKit & Screen Broadcast Extensions", level: "Expert", icon: "Zap", description: "RPBroadcastSampleHandler, KidsNannyBroadcast target for real-time live screen screening" },
-      { name: "macOS C++ Universal Binary Engines", level: "Expert", icon: "Cpu", description: "WebRTC real-time streaming, RtAudio capture, gloox XMPP, SQLiteCpp, CMake" },
-      { name: "AVFoundation & Vision Framework", level: "Expert", icon: "Smartphone", description: "BarcodeScanner camera pipeline, 19 symbologies, Apple Intelligence Foundation Models" },
-      { name: "Screen Time API & FamilyControls", level: "Expert", icon: "Smartphone", description: "DeviceActivityMonitor, DeviceActivityReport, ManagedSettings, ShieldAction" },
-      { name: "XMPPFramework & Real-Time Chat", level: "Expert", icon: "ShieldCheck", description: "XMPPFramework (https://github.com/robbiehanson/XMPPFramework) for iOS real-time chat, stanza stream parsing, roster management, SASL auth & auto-reconnect" },
-      { name: "Live Activities & WKWebView", level: "Expert", icon: "Zap", description: "ActivityKit, UserNotifications extension, WKWebView script injection & XHR caching" }
+      { name: "iOS Network Extensions (Rust & Go)", level: "Expert", icon: "ShieldCheck", description: "NEPacketTunnelProvider, Rust userspace TCP/IP (ipstack), QUIC/SNI/TLS MITM, Go SOCKS5, DoH/DoT" },
+      { name: "MicroMDM Server & Supervised iOS", level: "Expert", icon: "Cpu", description: "MicroMDM server, Apple cfgutil CLI automation, APNS payloads, SCEP enrollment" },
+      { name: "Core ML, Vision & ReplayKit", level: "Expert", icon: "Zap", description: "On-device .mlmodelc NSFW scanning, AVFoundation 19-symbology camera, RPBroadcastSampleHandler" },
+      { name: "macOS C++ Universal Binary Engines", level: "Expert", icon: "Cpu", description: "WebRTC real-time streaming, RtAudio 48kHz capture, gloox XMPP, SQLiteCpp, CMake" },
+      { name: "Screen Time, Live Activities & XMPP", level: "Expert", icon: "Smartphone", description: "FamilyControls, DeviceActivityMonitor, ActivityKit, WKWebView injection, XMPPFramework" }
     ]
   },
   {
     category: "Security, Cryptography & Payments",
-    description: "Encryption, In-App Payment validation, unified logging, and cryptography",
+    description: "Encryption, In-App Payment validation, unified logging, and storage",
     skills: [
-      { name: "CommonCrypto & AES-128 Cryptography", level: "Expert", icon: "KeyRound", description: "CCCrypt / CCCryptor AES-128 string & file encryption, PKCS7 padding, Base64, Java/Swift crypto interop" },
-      { name: "Apple Unified Logging (os_log)", level: "Expert", icon: "FileCode", description: "SwiftOSLogger framework author, rotating file destinations, JSON Lines, privacy masking" },
+      { name: "CommonCrypto & AES-128 Cryptography", level: "Expert", icon: "KeyRound", description: "CCCrypt AES-128 string & file encryption, PKCS7 padding, Base64, Java/Swift crypto interop" },
       { name: "Apple Payment Receipt Validation", level: "Expert", icon: "KeyRound", description: "App Store Server Notifications v2, JWS signature verification, Google Play v2 subscriptions" },
-      { name: "SQLite, FMDB & SQLCipher", level: "Expert", icon: "Terminal", description: "Encrypted database storage, multithreaded queries, migration scripts" },
-      { name: "Keychain & Secure Enclave", level: "Expert", icon: "KeyRound", description: "Biometrics (Face ID / Touch ID), KeychainAccess, Secure Enclave keys" }
+      { name: "Apple Unified Logging (os_log)", level: "Expert", icon: "FileCode", description: "SwiftOSLogger framework author, rotating file destinations, JSON Lines, privacy masking" },
+      { name: "SQLCipher, Keychain & Secure Enclave", level: "Expert", icon: "Terminal", description: "Encrypted SQLite/FMDB vaults, Face ID / Touch ID biometrics, Secure Enclave keys" }
     ]
   },
   {
     category: "Tools, IDEs & CI/CD Pipelines",
-    description: "Development environments, build automation, and release tools",
+    description: "Development environments, build automation, and release tooling",
     skills: [
-      { name: "IDEs & Development Environments", level: "Expert", icon: "Wrench", description: "Xcode, IntelliJ IDEA, Visual Studio Code (VS Code), Eclipse, Visual Studio" },
-      { name: "Inno Setup 5 & Installers", level: "Advanced", icon: "Package", description: "Gradle + Inno Setup 5 automation generating self-contained .exe & .msi installer packages" },
-      { name: "App Store Connect & TestFlight", level: "Expert", icon: "CloudUpload", description: "End-to-end release lifecycle management, App Store policy compliance" },
-      { name: "Xcode, CMake & SPM", level: "Expert", icon: "Package", description: "Multi-target dependency management, custom framework binaries, CMake scripts" },
-      { name: "Instruments & Debug Gauges", level: "Expert", icon: "Wrench", description: "Time Profiler, Allocations, memory leak resolution, 60 FPS UI polish" }
+      { name: "Xcode, Instruments & Debug Gauges", level: "Expert", icon: "Wrench", description: "Time Profiler, Allocations, memory leak resolution, 60 FPS UI tuning" },
+      { name: "App Store Connect & TestFlight", level: "Expert", icon: "CloudUpload", description: "End-to-end release lifecycle management, entitlements & App Store policy compliance" },
+      { name: "CMake, Cargo, SPM & Gradle", level: "Expert", icon: "Package", description: "Multi-target dependency management, static XCFrameworks, Rust/Go cross-compilation" },
+      { name: "IDEs & Developer Environments", level: "Expert", icon: "Wrench", description: "Xcode, VS Code, IntelliJ IDEA, GitLab / GitHub Actions CI" }
     ]
   }
 ];

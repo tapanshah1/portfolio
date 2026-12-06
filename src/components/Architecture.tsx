@@ -7,13 +7,10 @@ import {
   ShieldCheck, 
   Terminal, 
   Zap, 
-  KeyRound, 
-  ArrowRight,
-  CheckCircle2,
+  KeyRound,
   RefreshCw,
   Wifi
 } from "lucide-react";
-import { PERSONAL_INFO } from "@/data/portfolioData";
 
 export default function Architecture() {
   const architectures = [
@@ -174,78 +171,6 @@ export default function Architecture() {
             );
           })}
         </div>
-
-        {/* Freelance & Leadership Consulting Banner */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="mt-16 glass-panel rounded-3xl p-8 sm:p-10 border-blue-500/30 relative overflow-hidden bg-gradient-to-r from-blue-950/40 via-indigo-950/30 to-purple-950/40"
-        >
-          <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8">
-            <div className="max-w-2xl text-left">
-              <div className="glass-pill px-3 py-1 rounded-full inline-flex items-center gap-1.5 border border-emerald-500/30 text-emerald-300 text-xs font-semibold uppercase tracking-wider mb-3">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span>Available for Freelance & Senior Leadership Roles</span>
-              </div>
-              <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-                Need System Architecture Expertise for Your Product?
-              </h3>
-              <p className="mt-2 text-sm sm:text-base text-gray-300 leading-relaxed">
-                Whether you are hiring for an{" "}
-                <strong className="text-white font-semibold">iOS Team Lead / Senior Systems Architect</strong>{" "}
-                position or seeking a{" "}
-                <strong className="text-white font-semibold">Freelance Technical Consultant</strong>{" "}
-                to modernize legacy Objective-C / UIKit apps to SwiftUI or architect enterprise MDM, VPN extensions, and Core ML solutions, I deliver production-ready systems.
-              </p>
-
-              <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-gray-200">
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 size={14} className="text-emerald-400 shrink-0" />
-                  <span>Objective-C / UIKit to SwiftUI Migration</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 size={14} className="text-emerald-400 shrink-0" />
-                  <span>iOS MDM & MicroMDM Server Setup</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 size={14} className="text-emerald-400 shrink-0" />
-                  <span>iOS VPN & Network Extensions (Rust / Go)</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 size={14} className="text-emerald-400 shrink-0" />
-                  <span>Core ML On-Device AI & Screen Broadcast</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 size={14} className="text-emerald-400 shrink-0" />
-                  <span>macOS C++ Universal Binary Development</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 size={14} className="text-emerald-400 shrink-0" />
-                  <span>Swift 6 Concurrency & SPM Packages</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0 w-full sm:w-auto">
-              <a
-                href="#contact"
-                className="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-semibold text-sm shadow-xl shadow-blue-600/30 transition-all text-center flex items-center justify-center gap-2"
-              >
-                <span>Hire for Freelance / Full-Time</span>
-                <ArrowRight size={16} />
-              </a>
-              <a
-                href={PERSONAL_INFO.resumeUrl}
-                download
-                className="px-6 py-3.5 rounded-2xl glass-card text-gray-200 hover:text-white font-semibold text-sm border-white/10 transition-all text-center"
-              >
-                Download Resume (PDF)
-              </a>
-            </div>
-          </div>
-        </motion.div>
       </div>
     </section>
   );

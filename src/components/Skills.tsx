@@ -21,6 +21,8 @@ import {
   Wrench,
   Search,
   Code,
+  Smartphone,
+  ShieldCheck,
   type LucideIcon
 } from "lucide-react";
 import { SKILL_CATEGORIES } from "@/data/portfolioData";
@@ -41,7 +43,9 @@ const SKILL_ICONS: Record<string, LucideIcon> = {
   TestTube2,
   CloudUpload,
   GitBranch,
-  Wrench
+  Wrench,
+  Smartphone,
+  ShieldCheck
 };
 
 export default function Skills() {
@@ -96,23 +100,23 @@ export default function Skills() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: idx * 0.1 }}
-                className="glass-card rounded-3xl p-6 sm:p-8 border-white/10"
+                className="glass-card rounded-3xl p-5 sm:p-6 border-white/10"
               >
-                <h3 className="text-xl font-bold text-white tracking-tight mb-1">
+                <h3 className="text-lg font-bold text-white tracking-tight mb-0.5">
                   {cat.category}
                 </h3>
-                <p className="text-xs text-gray-400 mb-6">{cat.description}</p>
+                <p className="text-xs text-gray-400 mb-4">{cat.description}</p>
 
-                <div className="space-y-4">
+                <div className="space-y-2.5">
                   {filteredSkills.map((skill) => {
                     const IconComponent = SKILL_ICONS[skill.icon] || Code2;
                     return (
                       <div
                         key={skill.name}
-                        className="p-4 rounded-2xl glass-pill border-white/5 hover:border-blue-500/30 transition-all flex items-start gap-4 group"
+                        className="p-3 rounded-2xl glass-pill border-white/5 hover:border-blue-500/30 transition-all flex items-start gap-3 group"
                       >
-                        <div className="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 shrink-0 group-hover:scale-105 transition-transform">
-                          <IconComponent size={20} />
+                        <div className="w-8 h-8 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 shrink-0 group-hover:scale-105 transition-transform">
+                          <IconComponent size={16} />
                         </div>
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center justify-between gap-2">
