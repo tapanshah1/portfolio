@@ -9,24 +9,29 @@ import {
   Wifi, 
   Activity, 
   Terminal, 
-  ExternalLink, 
   ArrowUpRight,
   Sparkles,
   Smartphone,
-  RefreshCw
+  RefreshCw,
+  Cpu,
+  FileCode,
+  KeyRound,
+  type LucideIcon
 } from "lucide-react";
-import { GithubIcon } from "@/components/SocialIcons";
 import { PROJECTS, Project } from "@/data/portfolioData";
 import ProjectModal from "./ProjectModal";
 
-const ICON_MAP: Record<string, any> = {
+const ICON_MAP: Record<string, LucideIcon> = {
   ShieldCheck,
   Layers,
   CreditCard,
   Wifi,
   Activity,
   Terminal,
-  RefreshCw
+  RefreshCw,
+  Cpu,
+  FileCode,
+  KeyRound
 };
 
 export default function Projects() {
@@ -35,9 +40,11 @@ export default function Projects() {
 
   const filterTabs = [
     { id: "all", label: "All Works" },
-    { id: "ios", label: "iOS Applications" },
-    { id: "mdm", label: "iOS MDM & VPN Extensions" },
-    { id: "architecture", label: "Architecture & Open Source" }
+    { id: "ios", label: "iOS Apps" },
+    { id: "macos", label: "macOS & C++" },
+    { id: "mdm", label: "MDM & VPN Engines" },
+    { id: "architecture", label: "Architecture" },
+    { id: "open-source", label: "Open Source" }
   ];
 
   const filteredProjects = activeTab === "all"

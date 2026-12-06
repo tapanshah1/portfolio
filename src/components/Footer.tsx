@@ -1,5 +1,4 @@
 import { PERSONAL_INFO } from "@/data/portfolioData";
-import { GithubIcon, LinkedinIcon } from "@/components/SocialIcons";
 
 export default function Footer() {
   return (
@@ -10,7 +9,7 @@ export default function Footer() {
             TS
           </div>
           <span className="text-xs text-gray-400 font-medium">
-            © {new Date().getFullYear()} {PERSONAL_INFO.name}. All rights reserved. Built with Next.js 15, TypeScript & Tailwind CSS.
+            © {new Date().getFullYear()} {PERSONAL_INFO.name}. All rights reserved. Built with Next.js 16, TypeScript & Tailwind CSS.
           </span>
         </div>
 

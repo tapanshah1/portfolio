@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Download, Menu, X, Smartphone, Shield, Code, Briefcase, Mail, Layers } from "lucide-react";
+import { Menu, X, Smartphone, Shield, Code, Briefcase, Mail, Layers } from "lucide-react";
 import { PERSONAL_INFO } from "@/data/portfolioData";
 
 export default function Navbar() {

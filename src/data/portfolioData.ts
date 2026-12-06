@@ -52,7 +52,7 @@ export const PERSONAL_INFO = {
   name: "Tapan Shah",
   role: "iOS Team Lead | Senior Software Engineer (iOS & Systems)",
   tagline: "10+ Years Experience in Swift, SwiftUI, Objective-C, Rust, Go, MicroMDM & iOS Systems",
-  bio: "Senior iOS Team Lead and Apple Platform Specialist with over 10 years of experience building high-performance iOS applications, macOS child monitoring engines, and network system engines. Specializing in Swift 6, SwiftUI, Objective-C, legacy Objective-C & UIKit to SwiftUI incremental migrations, Rust userspace TCP/IP packet-tunnel engines (TunnelFilter), Core ML on-device model loading, ReplayKit Screen Broadcast Extensions, Go (Golang / Go-Mobile SOCKS5 Proxy), MicroMDM Server (https://github.com/micromdm/micromdm), CommonCrypto AES-128 Cryptography, iOS Supervised MDM (cfgutil), Network Extensions (Packet Tunnel, DoH DNS), Apple Screen Time API, and Author of open-source Swift packages (SwiftOSLogger & BarcodeScanner).",
+  bio: "Senior iOS Team Lead and Apple Platform Specialist with over 10 years of experience building high-performance iOS applications, macOS child monitoring engines, and network system engines. Specializing in Swift 6, SwiftUI, Objective-C, legacy Objective-C & UIKit to SwiftUI incremental migrations, Rust userspace TCP/IP packet-tunnel engines (TunnelFilter), Core ML on-device model loading, ReplayKit Screen Broadcast Extensions, Go (Golang / Go-Mobile SOCKS5 Proxy), MicroMDM Server, CommonCrypto AES-128 Cryptography, iOS Supervised MDM (cfgutil), Network Extensions (Packet Tunnel, DoH DNS), Apple Screen Time API, and Author of open-source Swift packages (SwiftOSLogger & BarcodeScanner).",
   location: "Ahmedabad, Gujarat, India",
   phone: "+91 84606 77879",
   email: "tapanshah1992@gmail.com",

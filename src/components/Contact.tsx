@@ -15,17 +15,20 @@ import { PERSONAL_INFO } from "@/data/portfolioData";
 export default function Contact() {
   const [formData, setFormData] = useState({ name: "", email: "", subject: "", message: "" });
   const [submitted, setSubmitted] = useState(false);
-  const [loading, setLoading] = useState(false);
+
+  const buildMailtoUrl = () => {
+    const subject = encodeURIComponent(formData.subject.trim());
+    const body = encodeURIComponent(
+      `Name: ${formData.name.trim()}\nEmail: ${formData.email.trim()}\n\n${formData.message.trim()}`
+    );
+    return `mailto:${PERSONAL_INFO.email}?subject=${subject}&body=${body}`;
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setLoading(true);
-
-    setTimeout(() => {
-      setLoading(false);
-      setSubmitted(true);
-      setFormData({ name: "", email: "", subject: "", message: "" });
-    }, 1000);
+    window.location.href = buildMailtoUrl();
+    setSubmitted(true);
+    setFormData({ name: "", email: "", subject: "", message: "" });
   };
 
   return (
@@ -35,13 +38,17 @@ export default function Contact() {
         <div className="text-center max-w-3xl mx-auto mb-16">
           <div className="glass-pill px-4 py-1.5 rounded-full inline-flex items-center gap-2 border border-blue-500/30 text-blue-300 text-xs font-semibold uppercase tracking-wider mb-4">
             <MessageSquare size={14} />
-            Let's Collaborate
+            Let&apos;s Collaborate
           </div>
           <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
             Get in <span className="gradient-text-blue">Touch</span>
           </h2>
           <p className="mt-4 text-gray-300 text-base sm:text-lg leading-relaxed">
-            Available for **Full-Time Senior Roles** (iOS Team Lead, Apple Platforms Architect) and **Freelance / Contract Consulting** (Objective-C / UIKit to SwiftUI Migrations, iOS Network Extensions, Enterprise MDM, C++ Universal Binaries, Core ML AI Integrations).
+            Available for{" "}
+            <strong className="text-white font-semibold">Full-Time Senior Roles</strong>{" "}
+            (iOS Team Lead, Apple Platforms Architect) and{" "}
+            <strong className="text-white font-semibold">Freelance / Contract Consulting</strong>{" "}
+            (Objective-C / UIKit to SwiftUI Migrations, iOS Network Extensions, Enterprise MDM, C++ Universal Binaries, Core ML AI Integrations).
           </p>
         </div>
 
@@ -135,9 +142,13 @@ export default function Contact() {
                 <div className="w-16 h-16 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto mb-4">
                   <CheckCircle2 size={32} />
                 </div>
-                <h4 className="text-xl font-bold text-white">Message Sent Successfully!</h4>
+                <h4 className="text-xl font-bold text-white">Email Draft Opened!</h4>
                 <p className="text-xs text-gray-300 mt-2">
-                  Thank you for reaching out. I will get back to your inquiry promptly.
+                  Your default mail app should open with a pre-filled message to{" "}
+                  <a href={`mailto:${PERSONAL_INFO.email}`} className="text-blue-400 hover:underline">
+                    {PERSONAL_INFO.email}
+                  </a>
+                  .
                 </p>
                 <button
                   onClick={() => setSubmitted(false)}
@@ -207,17 +218,10 @@ export default function Contact() {
 
                 <button
                   type="submit"
-                  disabled={loading}
                   className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-semibold text-xs transition-all shadow-xl shadow-blue-600/30 flex items-center justify-center gap-2"
                 >
-                  {loading ? (
-                    <span>Sending Message...</span>
-                  ) : (
-                    <>
-                      <span>Send Direct Message</span>
-                      <Send size={14} />
-                    </>
-                  )}
+                  <span>Compose Email Draft</span>
+                  <Send size={14} />
                 </button>
               </form>
             )}

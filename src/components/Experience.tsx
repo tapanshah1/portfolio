@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Briefcase, Calendar, MapPin, CheckCircle2, GraduationCap, Award } from "lucide-react";
+import { Briefcase, Calendar, MapPin, CheckCircle2, GraduationCap } from "lucide-react";
 import { EXPERIENCES, EDUCATION } from "@/data/portfolioData";
 
 export default function Experience() {

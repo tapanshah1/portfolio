@@ -126,7 +126,11 @@ export default function Architecture() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="glass-card rounded-3xl p-7 border-white/10 hover:border-blue-500/30 transition-all flex flex-col justify-between group"
+                className={`glass-card rounded-3xl p-7 border-white/10 hover:border-blue-500/30 transition-all flex flex-col justify-between group ${
+                  architectures.length % 2 === 1 && index === architectures.length - 1
+                    ? "md:col-span-2"
+                    : ""
+                }`}
               >
                 <div>
                   <div className="flex items-start justify-between gap-4 mb-4">
@@ -189,7 +193,11 @@ export default function Architecture() {
                 Need System Architecture Expertise for Your Product?
               </h3>
               <p className="mt-2 text-sm sm:text-base text-gray-300 leading-relaxed">
-                Whether you are hiring for an **iOS Team Lead / Senior Systems Architect** position or seeking a **Freelance Technical Consultant** to modernize legacy Objective-C / UIKit apps to SwiftUI or architect enterprise MDM, VPN extensions, and Core ML solutions, I deliver production-ready systems.
+                Whether you are hiring for an{" "}
+                <strong className="text-white font-semibold">iOS Team Lead / Senior Systems Architect</strong>{" "}
+                position or seeking a{" "}
+                <strong className="text-white font-semibold">Freelance Technical Consultant</strong>{" "}
+                to modernize legacy Objective-C / UIKit apps to SwiftUI or architect enterprise MDM, VPN extensions, and Core ML solutions, I deliver production-ready systems.
               </p>
 
               <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-gray-200">

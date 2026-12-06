@@ -20,11 +20,12 @@ import {
   GitBranch, 
   Wrench,
   Search,
-  Code
+  Code,
+  type LucideIcon
 } from "lucide-react";
 import { SKILL_CATEGORIES } from "@/data/portfolioData";
 
-const SKILL_ICONS: Record<string, any> = {
+const SKILL_ICONS: Record<string, LucideIcon> = {
   Code2,
   Layout,
   FileCode,
