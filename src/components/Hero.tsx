@@ -9,7 +9,7 @@ import {
   Layers,
   ChevronDown
 } from "lucide-react";
-import { GithubIcon, LinkedinIcon } from "@/components/SocialIcons";
+import { GithubIcon, LinkedinIcon, UpworkIcon } from "@/components/SocialIcons";
 import { PERSONAL_INFO } from "@/data/portfolioData";
 
 export default function Hero() {
@@ -92,6 +92,16 @@ export default function Hero() {
               aria-label="LinkedIn Profile"
             >
               <LinkedinIcon size={18} />
+            </a>
+            <a
+              href={PERSONAL_INFO.upwork}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-3.5 rounded-2xl glass-pill text-gray-300 hover:text-emerald-300 hover:border-emerald-500/50 transition-all"
+              aria-label="Upwork Profile"
+              title="Upwork Profile"
+            >
+              <UpworkIcon size={18} />
             </a>
           </div>
         </motion.div>

@@ -58,6 +58,7 @@ export const PERSONAL_INFO = {
   email: "tapanshah1992@gmail.com",
   github: "https://github.com/tapanshah1",
   linkedin: "https://www.linkedin.com/in/tapan-shah-ba455678",
+  upwork: "https://www.upwork.com/freelancers/~01df052c67f0228fae",
   appStore: "https://apps.apple.com/us/app/kidsnanny-parental-control/id6446271738",
   resumeUrl: "/Tapan_Shah_Resume_3.pdf",
   stats: [

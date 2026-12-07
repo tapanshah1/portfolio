@@ -38,3 +38,23 @@ export function LinkedinIcon({ size = 18, className = "" }: { size?: number; cla
     </svg>
   );
 }
+
+export function UpworkIcon({ size = 18, className = "" }: { size?: number; className?: string }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+    >
+      <path d="M3 5v6a3.5 3.5 0 0 0 7 0V5" />
+      <path d="M13.5 8v11" />
+      <circle cx="17" cy="11.5" r="3.5" />
+    </svg>
+  );
+}

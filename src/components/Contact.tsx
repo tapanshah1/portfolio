@@ -9,7 +9,7 @@ import {
   Download,
   MessageSquare
 } from "lucide-react";
-import { GithubIcon, LinkedinIcon } from "@/components/SocialIcons";
+import { GithubIcon, LinkedinIcon, UpworkIcon } from "@/components/SocialIcons";
 import { PERSONAL_INFO } from "@/data/portfolioData";
 
 export default function Contact() {
@@ -104,6 +104,23 @@ export default function Contact() {
                     <span className="text-xs text-gray-400 block font-medium">GitHub Profile</span>
                     <span className="text-sm font-semibold text-white group-hover:text-blue-300 transition-colors">
                       github.com/tapanshah1
+                    </span>
+                  </div>
+                </a>
+
+                <a
+                  href={PERSONAL_INFO.upwork}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-4 rounded-2xl glass-pill border-white/5 hover:border-emerald-500/30 flex items-center gap-4 transition-all group"
+                >
+                  <div className="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                    <UpworkIcon size={22} />
+                  </div>
+                  <div className="min-w-0">
+                    <span className="text-xs text-gray-400 block font-medium">Upwork Profile</span>
+                    <span className="text-sm font-semibold text-white group-hover:text-emerald-300 transition-colors block truncate">
+                      upwork.com/freelancers/~01df052c67f0228fae
                     </span>
                   </div>
                 </a>
